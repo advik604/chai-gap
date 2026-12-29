@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap');
+
+:root { --bg: #ffd84d; --ink: #2b1248; --card: #fff; --pink: #e8336d; --teal: #007f73; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #24103f; --ink: #fff6dc; --card: #3b1d63; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 500 1.1rem 'Baloo 2', system-ui, sans-serif; }
+main { max-width: 27rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+header { display: inline-block; background: var(--pink); color: #fff; font-weight: 800; padding: .3rem 1rem; border-radius: 99px; transform: rotate(-3deg); }
+h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.05; }
+h2 { font-size: 1.3rem; margin-top: 2rem; }
+button { font: inherit; font-weight: 800; cursor: pointer; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); }
+button:active { transform: translate(4px, 4px); box-shadow: none; }
+button:disabled { opacity: .6; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.option { min-height: 9rem; font-size: 1.5rem; color: #fff; background: var(--pink); }
+.option + .option { background: var(--teal); }
+.options:has([aria-pressed='true']) [aria-pressed='false'] { opacity: .45; }
+.option[aria-pressed='true'] { transform: rotate(-2deg) scale(1.04); }
+input[type='range'] { width: 100%; accent-color: var(--pink); margin: 1rem 0 1.5rem; }
+.primary { width: 100%; padding: .8rem; background: var(--pink); color: #fff; }
+.bar, summary, section p { display: flex; justify-content: space-between; gap: 1rem; }
+.bar { padding: 1rem; margin-bottom: .75rem; border: 3px solid var(--ink); border-radius: 14px; font-weight: 800; color: #2b1248;
+  background: linear-gradient(90deg, #ff9ebd var(--pct), #fff var(--pct)); }
+.bar + .bar { background: linear-gradient(90deg, #6fded0 var(--pct), #fff var(--pct)); }
+.score { font-size: 1.3rem; font-weight: 800; }
+section { background: var(--card); padding: .25rem 1rem 1rem; margin-top: 2rem; border-radius: 18px; }
+summary { cursor: pointer; padding: .5rem 0; }
+summary::before { content: '+'; }
+details[open] summary::before { content: '−'; }
+summary span:first-of-type { margin-right: auto; }
+section p { margin: .25rem 0; padding-left: 1.5rem; }
